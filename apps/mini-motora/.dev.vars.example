@@ -1,0 +1,31 @@
+BUCKET_NAME=
+CLOUDFLARE_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+
+# KV environment variables
+KV_ID=
+ENRICH_KV_ID=
+
+# KV environment variables for staging
+KV_ID_ST=
+ENRICH_KV_ID_ST=
+
+# API secret bearer token authentication
+API_SECRET_KEY=secret
+
+
+
+
+# Pluggy - Get Brazilian Bank Accounts
+PLUGGY_CLIENT_ID=
+PLUGGY_SECRET=
+
+
+# Cloudflare R2
+CLOUDFLARE_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+
+# Backend URL
+BACKEND_URL=http://localhost:3002

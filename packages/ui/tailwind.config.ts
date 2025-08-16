@@ -1,0 +1,403 @@
+import type { Config } from 'tailwindcss';
+
+export default {
+  darkMode: ['class'],
+  content: ['./src/**/*.{ts,tsx}'],
+  safelist: [
+    'dark',
+    // Add "theme-yellow" so Tailwind knows about it
+    'theme-yellow',
+    'theme-blue',
+    'theme-green',
+    'theme-orange',
+    'theme-red',
+    'theme-purple',
+    // Also add the " dark" variants if you need them:
+    'theme-yellow dark',
+    'theme-blue dark',
+    'theme-green dark',
+    'theme-orange dark',
+    'theme-red dark',
+    'theme-purple dark',
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
+        poppins: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
+        knicknack: ['var(--font-knicknack)', 'system-ui', 'sans-serif'],
+        knick: ['var(--font-knicknack)', 'system-ui', 'sans-serif'], // Legacy alias
+        futuru: ['var(--font-futuru)', 'system-ui', 'sans-serif'],
+        geist: 'var(--font-geist-sans)',
+        geistMono: 'var(--font-geist-mono)',
+      },
+      colors: {
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        main: 'var(--main)',
+        bg: 'var(--bg)',
+        bgViolet: 'var(--bg-violet)',
+        text: 'var(--text)',
+        border: 'var(--border)',
+        borderFine: 'var(--border-bufi)',
+        borderBufi: 'var(--border-bufi)',
+        borderPurple: 'var(--border-purple)',
+        overlay: 'var(--overlay)',
+        bw: 'var(--bw)',
+        blank: 'var(--blank)',
+        mtext: 'var(--mtext)',
+        ring: 'var(--ring)',
+        ringOffset: 'var(--ring-offset)',
+        card: 'var(--card)',
+        darkCard: 'var(--dark-card)',
+        // dark mode
+        darkBg: 'var(--dark-bg)',
+        darkText: 'var(--dark-text)',
+
+        darkBorder: 'var(--dark-border)',
+        darkNavBorder: 'var(--dark-nav-border)',
+
+        secondaryBlack: 'var(--secondary-black)',
+
+        // aurora text
+        'color-1': 'hsl(var(--color-1))',
+        'color-2': 'hsl(var(--color-2))',
+        'color-3': 'hsl(var(--color-3))',
+        'color-4': 'hsl(var(--color-4))',
+        'color-5': 'hsl(var(--color-5))',
+
+        // Bufi brand kit
+        violeta: 'var(--violeta)',
+        rojo: 'var(--rojo)',
+        amarillo: 'var(--amarillo)',
+        morado: 'var(--morado)',
+        lila: 'var(--lila)',
+        agnusDei: 'var(--agnus-dei)',
+        belanova: 'var(--belanova)',
+        purpura: 'var(--purpura)',
+        vverde: 'var(--vverde)',
+        whiteDanis: 'var(--white-danis)',
+        grayDanis: 'var(--gray-danis)',
+        purpleDanis: 'var(--purple-danis)',
+        mintDanis: 'var(--mint-danis)',
+        mintDanisOpacity: 'var(--mint-danis-opacity)',
+        violetDanis: 'var(--violet-danis)',
+        belanovaDanis: 'var(--belanova-danis)',
+        agnusDeiDanis: 'var(--agnus-dei-danis)',
+        grayBorderDanis: 'var(--gray-border-danis)',
+        phantomMist: 'var(--phantom-mist)',
+        ghostCore: 'var(--ghost-core)',
+        mongoose: {
+          '50': '#f9f7f3',
+          '100': '#f1ede3',
+          '200': '#e2d9c6',
+          '300': '#cfc0a2',
+          '400': '#bca47f',
+          '500': '#ac8c63',
+          '600': '#9f7b57',
+          '700': '#856449',
+          '800': '#6c5240',
+          '900': '#584436',
+          '950': '#2f221b',
+        },
+        rose: {
+          '50': '#faf6f6',
+          '100': '#f5ebeb',
+          '200': '#eedada',
+          '300': '#e1c0c0',
+          '400': '#ce9b9b',
+          '500': '#bc7f7f',
+          '600': '#a35f5f',
+          '700': '#884d4d',
+          '800': '#714343',
+          '900': '#603c3c',
+          '950': '#321d1d',
+        },
+
+        green: {
+          '50': '#f1f8f2',
+          '100': '#ddeede',
+          '200': '#bcdec1',
+          '300': '#7fbc8c',
+          '400': '#61a672',
+          '500': '#408955',
+          '600': '#2e6d41',
+          '700': '#255735',
+          '800': '#1f462c',
+          '900': '#1a3a25',
+          '950': '#0e2015',
+          '1000': '#A3E636',
+        },
+        orange: {
+          '50': '#fdf5ef',
+          '100': '#fae8da',
+          '200': '#f3ceb4',
+          '300': '#ebae86',
+          '400': '#e28355',
+          '500': '#dc6333',
+          '600': '#cd4d29',
+          '700': '#aa3b24',
+          '800': '#883124',
+          '900': '#6e2a20',
+          '950': '#3b130f',
+        },
+        vermillion: {
+          '50': '#fff4ed',
+          '100': '#ffe6d4',
+          '200': '#ffc8a8',
+          '300': '#ffa170',
+          '400': '#ff6e37',
+          '500': '#ff4911',
+          '600': '#f02d06',
+          '700': '#c71e07',
+          '800': '#9e190e',
+          '900': '#7f180f',
+          '950': '#450805',
+        },
+        lavender: {
+          '50': '#faf8fc',
+          '100': '#f3f0f7',
+          '200': '#ebe3f1',
+          '300': '#dacce6',
+          '400': '#c2abd5',
+          '500': '#a17fbc',
+          '600': '#936fae',
+          '700': '#7d5a96',
+          '800': '#694d7c',
+          '900': '#563f64',
+          '950': '#382645',
+        },
+        nepal: {
+          '50': '#f4f9fa',
+          '100': '#e6eff3',
+          '200': '#d4e2e9',
+          '300': '#b6d0da',
+          '400': '#93b8c7',
+          '500': '#7fa6bc',
+          '600': '#668daa',
+          '700': '#5a7c9b',
+          '800': '#4e667f',
+          '900': '#415567',
+          '950': '#2b3540',
+        },
+        cerulean: {
+          '50': '#edf8ff',
+          '100': '#d8efff',
+          '200': '#b9e3ff',
+          '300': '#89d2ff',
+          '400': '#51b8ff',
+          '500': '#2998ff',
+          '600': '#1179ff',
+          '700': '#0b60ea',
+          '800': '#104fc1',
+          '900': '#134595',
+          '950': '#112b5a',
+        },
+      },
+      border: 'hsl(var(--border))',
+      input: 'hsl(var(--input))',
+      ring: 'hsl(var(--ring))',
+      background: 'hsl(var(--background))',
+      foreground: 'hsl(var(--foreground))',
+      primary: {
+        DEFAULT: 'hsl(var(--primary))',
+        foreground: 'hsl(var(--primary-foreground))',
+      },
+      secondary: {
+        DEFAULT: 'hsl(var(--secondary))',
+        foreground: 'hsl(var(--secondary-foreground))',
+      },
+      destructive: {
+        DEFAULT: 'hsl(var(--destructive))',
+        foreground: 'hsl(var(--destructive-foreground))',
+      },
+      muted: {
+        DEFAULT: 'hsl(var(--muted))',
+        foreground: 'hsl(var(--muted-foreground))',
+      },
+      accent: {
+        DEFAULT: 'hsl(var(--accent))',
+        foreground: 'hsl(var(--accent-foreground))',
+      },
+      popover: {
+        DEFAULT: 'hsl(var(--popover))',
+        foreground: 'hsl(var(--popover-foreground))',
+      },
+      boxShadow: {
+        shadow: 'var(--shadow)',
+        shadowPurple: 'var(--purple-danis)',
+        fine: 'var(--shadow-fine)',
+      },
+      translate: {
+        boxShadowX: '4px',
+        boxShadowY: '4px',
+        reverseBoxShadowX: '-4px',
+        reverseBoxShadowY: '-4px',
+      },
+      fontWeight: {
+        base: '500',
+        heading: '700',
+      },
+      rotate: {
+        '135': '135deg',
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(calc(-100% - var(--gap)))' },
+        },
+        rainbow: {
+          '0%': { backgroundPosition: '0%' },
+          '100%': { backgroundPosition: '200%' },
+        },
+        'marquee-vertical': {
+          from: { transform: 'translateY(0)' },
+          to: { transform: 'translateY(calc(-100% - var(--gap)))' },
+        },
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
+        },
+        'line-shadow': {
+          '0%': { 'background-position': '0 0' },
+          '100%': { 'background-position': '100% -100%' },
+        },
+        'background-position-spin': {
+          '0%': { backgroundPosition: 'top center' },
+          '100%': { backgroundPosition: 'bottom center' },
+        },
+        'aurora-border': {
+          '0%, 100%': { borderRadius: '37% 29% 27% 27% / 28% 25% 41% 37%' },
+          '25%': { borderRadius: '47% 29% 39% 49% / 61% 19% 66% 26%' },
+          '50%': { borderRadius: '57% 23% 47% 72% / 63% 17% 66% 33%' },
+          '75%': { borderRadius: '28% 49% 29% 100% / 93% 20% 64% 25%' },
+        },
+        'aurora-1': {
+          '0%, 100%': { top: '0', right: '0' },
+          '50%': { top: '50%', right: '25%' },
+          '75%': { top: '25%', right: '50%' },
+        },
+        'aurora-2': {
+          '0%, 100%': { top: '0', left: '0' },
+          '60%': { top: '75%', left: '25%' },
+          '85%': { top: '50%', left: '50%' },
+        },
+        'aurora-3': {
+          '0%, 100%': { bottom: '0', left: '0' },
+          '40%': { bottom: '50%', left: '25%' },
+          '65%': { bottom: '25%', left: '50%' },
+        },
+        'aurora-4': {
+          '0%, 100%': { bottom: '0', right: '0' },
+          '50%': { bottom: '25%', right: '40%' },
+          '90%': { bottom: '50%', right: '25%' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
+        },
+        jiggle: {
+          '0%': {
+            transform: 'rotate(-4deg)',
+          },
+          '50%': {
+            transform: 'rotate(4deg)',
+          },
+        },
+        'caret-blink': {
+          '0%,70%,100%': { opacity: '1' },
+          '20%,50%': { opacity: '0' },
+        },
+        scroll: {
+          to: {
+            transform: 'translate(calc(-50% - 0.5rem))',
+          },
+        },
+        moveHorizontal: {
+          '0%': {
+            transform: 'translateX(-50%) translateY(-10%)',
+          },
+          '50%': {
+            transform: 'translateX(50%) translateY(10%)',
+          },
+          '100%': {
+            transform: 'translateX(-50%) translateY(-10%)',
+          },
+        },
+        moveInCircle: {
+          '0%': {
+            transform: 'rotate(0deg)',
+          },
+          '50%': {
+            transform: 'rotate(180deg)',
+          },
+          '100%': {
+            transform: 'rotate(360deg)',
+          },
+        },
+        moveVertical: {
+          '0%': {
+            transform: 'translateY(-50%)',
+          },
+          '50%': {
+            transform: 'translateY(50%)',
+          },
+          '100%': {
+            transform: 'translateY(-50%)',
+          },
+        },
+        'webgl-scale-in-fade': {
+          '0%': {
+            opacity: '0',
+            transform: 'scale(.7)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'scale(1)',
+          },
+        },
+        'open-scale-up-fade': {
+          '0%': {
+            opacity: '0',
+            transform: 'scale(.98) translateY(5px)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'scale(1) translateY(0)',
+          },
+        },
+        grid: {
+          '0%': { transform: 'translateY(-50%)' },
+          '100%': { transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'animate-webgl-scale-in-fade': 'webgl-scale-in-fade 1s ease-in-out',
+        'open-scale-up-fade': 'open-scale-up-fade',
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+        'caret-blink': 'caret-blink 1.25s ease-out infinite',
+        'line-shadow': 'line-shadow 15s linear infinite',
+        grid: 'grid 15s linear infinite',
+        first: 'moveVertical 30s ease infinite',
+        second: 'moveInCircle 20s reverse infinite',
+        third: 'moveInCircle 40s linear infinite',
+        fourth: 'moveHorizontal 40s ease infinite',
+        fifth: 'moveInCircle 20s ease infinite',
+        marquee: 'marquee var(--duration) linear infinite',
+        'marquee-vertical': 'marquee-vertical var(--duration) linear infinite',
+        'background-position-spin': 'background-position-spin 3000ms infinite alternate',
+        rainbow: 'rainbow 2s infinite linear',
+        scroll:
+          'scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite',
+      },
+      screens: {
+        xl: '1400px',
+        'xl-compact': '1500px',
+        '2xl': '1600px',
+        '3xl': '1800px',
+      },
+    },
+  },
+  plugins: [require('tailwindcss-animate')],
+} satisfies Config;

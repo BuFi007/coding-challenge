@@ -1,0 +1,223 @@
+<!doctype html>
+<style>
+  /* Manager UI improvements */
+  #storybook-preview-iframe,
+  .sb-main-padded {
+    background-color: transparent !important;
+  }
+
+  /* Enhanced Logo Section - Simple and clean */
+  .sidebar-header {
+    background: linear-gradient(135deg, #b8afff 1%, #b8afff 30%, #6954cf 30%) !important;
+    border: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+  }
+
+  .sidebar-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>') !important;
+    pointer-events: none !important;
+  }
+
+  .sidebar-header img {
+    width: 80px !important;
+    height: auto !important;
+    max-height: 40px !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1)) !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  /* CRITICAL FIX: Selected item text visibility */
+  .sidebar-item[data-selected='true'],
+  .sidebar-item[data-selected='true'] *,
+  .sidebar-item[aria-current='true'],
+  .sidebar-item[aria-current='true'] *,
+  .sidebar-item.selected,
+  .sidebar-item.selected * {
+    background-color: #6954cf !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 8px rgba(105, 84, 207, 0.3) !important;
+  }
+
+  /* Enhanced sidebar text contrast */
+  .sidebar-container,
+  .sidebar-item,
+  .sidebar-subheading,
+  [data-nodetype='component'],
+  [data-nodetype='story'],
+  [data-nodetype='group'],
+  .sidebar-item-title,
+  .sidebar-item span,
+  .sidebar-item a,
+  .sidebar-item button {
+    color: #2d3748 !important;
+    background: transparent !important;
+    font-weight: 500 !important;
+  }
+
+  /* Improved hover states */
+  .sidebar-item:hover:not([data-selected='true']) {
+    background-color: rgba(105, 84, 207, 0.08) !important;
+    color: #6954cf !important;
+    transform: translateX(3px) !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 1px 3px rgba(105, 84, 207, 0.1) !important;
+  }
+
+  /* Enhanced component tree styling */
+  .sidebar-item {
+    border-radius: 6px !important;
+    margin: 2px 8px !important;
+    padding: 6px 12px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: 1px solid transparent !important;
+  }
+
+  /* Fine-tune first section spacing */
+  .sidebar-subheading:first-of-type {
+    margin-top: 12px !important;
+  }
+
+  /* Fix search input styling */
+  .sidebar-search input {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #2d3748 !important;
+    border: 2px solid rgba(105, 84, 207, 0.2) !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .sidebar-search input:focus {
+    border-color: #6954cf !important;
+    box-shadow: 0 0 0 3px rgba(105, 84, 207, 0.1) !important;
+    outline: none !important;
+  }
+
+  .sidebar-search input::placeholder {
+    color: #718096 !important;
+    font-weight: 400 !important;
+  }
+
+  /* Enhanced section headers */
+  .sidebar-subheading {
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #6954cf !important;
+    margin: 20px 12px 8px 12px !important;
+    padding: 4px 0 !important;
+    position: relative !important;
+  }
+
+  .sidebar-subheading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, #6954cf, #8b7cf6);
+    border-radius: 1px;
+  }
+
+  /* Enhanced scrollbar */
+  .sidebar-container::-webkit-scrollbar {
+    width: 8px !important;
+  }
+
+  .sidebar-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #6954cf, #8b7cf6) !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+
+  .sidebar-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a4bc7, #7c6ef2) !important;
+  }
+
+  .sidebar-container::-webkit-scrollbar-track {
+    background: rgba(105, 84, 207, 0.05) !important;
+    border-radius: 4px !important;
+  }
+
+  /* Add subtle animations */
+  .sidebar-item {
+    animation: slideInLeft 0.3s ease-out !important;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Enhanced toolbar styling */
+  .toolbar-section,
+  .toolbar-section * {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(10px) !important;
+    border-bottom: 1px solid rgba(105, 84, 207, 0.1) !important;
+  }
+
+  /* Add brand accent to the main container */
+  .sidebar-container {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(250, 250, 250, 1) 100%
+    ) !important;
+    border-right: 1px solid rgba(105, 84, 207, 0.1) !important;
+  }
+
+  /* Remove default Storybook sidebar padding - simplified */
+  .sidebar-container {
+    padding-top: 0 !important;
+  }
+
+  .os-content,
+  .os-viewport {
+    padding-top: 0 !important;
+  }
+
+  /* Ensure consistent text rendering */
+  * {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+  }
+
+  /* Add BUFI branding watermark */
+  .sidebar-container::before {
+    content: '';
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    /* width: 40px; */
+    height: 40px;
+    background: linear-gradient(135deg, #6954cf, #8b7cf6);
+    border-radius: 50%;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+</style>

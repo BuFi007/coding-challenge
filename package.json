@@ -1,0 +1,21 @@
+{
+  "name": "@bu-challenge",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "bun@1.1.26",
+  "scripts": {
+    "dev": "turbo dev --parallel",
+    "build": "turbo build",
+    "start": "turbo start",
+    "typecheck": "turbo typecheck"
+  },
+  "devDependencies": {
+    "turbo": "2.1.1",
+    "typescript": "^5.5.4"
+  }
+}
+
+

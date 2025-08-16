@@ -1,0 +1,22 @@
+0 info it worked if it ends with ok
+1 verbose cli [
+1 verbose cli   '/home/tcxcx/.nvm/versions/node/v20.9.0/bin/node',
+1 verbose cli   '/home/tcxcx/coding-matrix/desk-v1/node_modules/.bin/npm',
+1 verbose cli   'ls',
+1 verbose cli   '--json',
+1 verbose cli   '--depth=0'
+1 verbose cli ]
+2 info using npm@2.15.12
+3 info using node@v20.9.0
+4 verbose stack TypeError: cb.apply is not a function
+4 verbose stack     at /home/tcxcx/coding-matrix/desk-v1/node_modules/npm/node_modules/graceful-fs/polyfills.js:285:20
+4 verbose stack     at FSReqCallback.oncomplete (node:fs:200:5)
+5 verbose cwd /home/tcxcx/coding-matrix/desk-v1/packages/ui
+6 error Linux 6.6.87.2-microsoft-standard-WSL2
+7 error argv "/home/tcxcx/.nvm/versions/node/v20.9.0/bin/node" "/home/tcxcx/coding-matrix/desk-v1/node_modules/.bin/npm" "ls" "--json" "--depth=0"
+8 error node v20.9.0
+9 error npm  v2.15.12
+10 error cb.apply is not a function
+11 error If you need help, you may report this error at:
+11 error     <https://github.com/npm/npm/issues>
+12 verbose exit [ 1, true ]

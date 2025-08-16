@@ -1,0 +1,28 @@
+{
+  "name": "@bu-challenge/app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.2.3",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^3.23.8",
+    "@bu-challenge/supabase": "workspace:*",
+    "@bu-challenge/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.4.47",
+    "autoprefixer": "^10.4.20"
+  }
+}
+
+

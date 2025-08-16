@@ -1,0 +1,66 @@
+<!doctype html>
+<style>
+  /* Define theme variables matching your globals.css */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --border: 214.3 31.8% 91.4%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+    --border: 217.2 32.6% 17.5%;
+  }
+
+  /* Ensure html and body use theme variables */
+  html,
+  body {
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease !important;
+  }
+
+  /* Storybook canvas background */
+  #storybook-preview-iframe,
+  .sb-show-main.sb-main-padded {
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+
+  /* Storybook docs and story containers */
+  .sb-preparing-docs,
+  .sb-preparing-story,
+  .sb-previewBlock {
+    background: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+    border-color: hsl(var(--border)) !important;
+  }
+
+  /* Ensure smooth transitions everywhere */
+  * {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease !important;
+  }
+
+  /* Override any conflicting styles */
+  .sb-main-centered,
+  .sb-main-fullscreen,
+  .sb-main-padded {
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+
+  /* Debug styles to verify theme is working */
+  .storybook-preview.light {
+    --debug-theme: 'light-active';
+  }
+
+  .storybook-preview.dark {
+    --debug-theme: 'dark-active';
+  }
+</style>

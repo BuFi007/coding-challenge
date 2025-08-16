@@ -1,0 +1,575 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * Font loading is now handled by Next.js next/font/local in @bu/ui/fonts.ts
+ * This eliminates 404 errors and provides better performance with automatic optimization
+ * CSS variables are available: --font-poppins, --font-knicknack, --font-futuru
+ */
+
+@layer base {
+
+:root {
+  --background: 0, 0%, 7%;
+
+
+  --main: #5a64ec;
+  --overlay: rgba(0, 0, 0, 0.8);
+  --main: #647ce6;
+
+  /* Bufi colors */
+  --violeta: #C4A1FF;
+  --lila: #E2D0FC;
+  --agnus-dei: #FFECB4;
+  --belanova: #FEADEC;
+  --purpura: #6854CF;
+  --vverde: #82e664;
+  --rojo: #FF507A;
+  --amarillo: #FFE48C;
+  --morado: #AB8DFF;
+
+  /* Bufi colors rgb */
+  --violeta-rgb: 202 176% 254%;
+  --lila-rgb: 226, 208% 252%;
+  --agnus-dei-rgb: 255 236% 180%;
+  --belanova-rgb: 254 173% 236%;
+  --purpura-rgb: 104 84% 207%;
+  --vverde-rgb: 130 230% 100%;
+
+  --color-1: 0 100% 63%;
+  --color-2: 270 100% 63%;
+  --color-3: 210 100% 63%;
+  --color-4: 195 100% 63%;
+  --color-5: 90 100% 63%;
+
+  --white-danis: #FCFCFC;
+  --gray-danis: #FCFCFC;
+  --purple-danis: #6954CF;
+  --mint-danis: #B7FFF1;
+  --mint-danis-opacity: rgba(203, 255, 246, 0.6);
+
+  --violet-danis: #CBB0FF;
+  --belanova-danis: #FFADEC;
+  --agnus-dei-danis: #FFEBB4;
+  --gray-border-danis: #EEEEEE;
+  --phantom-mist: #E2D0FD;
+  --ghost-core: #6954CF;
+
+  --bg: #FFFFFF;
+  --bg-violet: #F8F6FD;
+  --text: '#000';
+  --secondary-secondary: '#212121';
+
+  --blank: #000; /* blank black and white */
+  --border: #1a1a1a;
+  --border-fine: #dadada;
+  --border-purple: #6954CF;
+  --border-bufi: #E2D0FD;
+
+  --text: #333336;
+  --mtext: #050505; /* text that is placed on background with main color e.g. text color of default button */
+  --ring-offset: #fff;
+
+  --border-radius: 10px;
+  --box-shadow-x: 4px;
+  --box-shadow-y: 4px;
+  --reverse-box-shadow-x: -4px;
+  --reverse-box-shadow-y: -4px;
+  --base-font-weight: 500;
+  --heading-font-weight: 700;
+
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+  --shadow-fine: 240 5.9% 90%;
+
+  --dark-bg: #272933;
+  --dark-border: #4b5563;
+  --dark-text: #eeefe9;
+  --dark-nav-border: #000;
+  --dark-card: #272933;
+  --bw: #fff;
+
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 26 83.3% 14.1%;
+  --secondary: 60 4.8% 95.9%;
+  --secondary-foreground: 24 9.8% 10%;
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --accent: 60 4.8% 95.9%;
+  --accent-foreground: 24 9.8% 10%;
+
+  --horizontal-box-shadow: 4px;
+  --vertical-box-shadow: 4px;
+  --heading-font-weight: 700;
+  --base-font-weight: 500;
+  --sidebar-background: #e7e7e7;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: #dadada;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+
+
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+
+  --popover: 45 18% 96%;
+  --popover-foreground: 240 10% 3.9%;
+
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+
+  --radius: 0.5rem;
+
+  --chart-1: #CBB0FF; /* violet-danis */
+  --chart-2: #FFADEC; /* belanova-danis */
+  --chart-3: #FFEBB4; /* agnus-dei-danis */
+  --chart-4: #E2D0FD; /* border-bufi */
+  --chart-5: #6954CF; /* border-purple */
+  }
+ 
+  .dark {
+    --background: 0, 0%, 7%;
+
+    --sidebar-background: #272933;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: #4b5563;
+    --bg: #272933;
+
+    --primary: 47.9 95.8% 53.1%;
+    --primary-foreground: 26 83.3% 14.1%;
+    --secondary: 12 6.5% 15.1%;
+    --secondary-foreground: 60 9.1% 97.8%;
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.4% 63.9%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 60 9.1% 97.8%;
+
+    --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+    --shadow-fine: #000;
+
+    --popover: 0, 0%, 7%;
+    --popover-foreground: 0 0% 98%;
+  
+  
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+  
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+  
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+  }
+}
+
+* {
+  @apply border-[hsl(var(--border-color))];
+}
+
+body {
+  @apply bg-[var(--bg)] text-[var(--text)] border-[var(--border)];
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+
+ .scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+ .scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+[type="search"]::-webkit-search-cancel-button,
+[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@keyframes dialog-overlay-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-overlay-hide {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-content-show {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes dialog-content-hide {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+}
+
+@keyframes dialog-content-show-bottomright {
+  from {
+    opacity: 0;
+    transform: translate(50%, 50%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes dialog-content-hide-bottomright {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(50%, 50%) scale(0.97);
+  }
+}
+
+/* Spinner */
+.loading-wrapper {
+  height: var(--spinner-size);
+  width: var(--spinner-size);
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.loading-wrapper[data-visible='false'] {
+  transform-origin: center;
+  animation: fade-out 0.2s ease forwards;
+}
+
+.spinner {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  height: var(--spinner-size);
+  width: var(--spinner-size);
+}
+
+.loading-parent {
+  display: flex;
+  height: 16px;
+  width: 16px;
+  position: relative;
+  justify-content: flex-start;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: -3px;
+  margin-right: 4px;
+}
+
+.loading-bar {
+  animation: loading 1.2s linear infinite;
+  /* Allow Tailwind text color utilities to control the bar color */
+  background: currentColor;
+  border-radius: 6px;
+  height: 8%;
+  left: -10%;
+  position: absolute;
+  top: -3.9%;
+  width: 24%;
+}
+
+.loading-bar:nth-child(1) {
+  animation-delay: -1.2s;
+  /* Rotate trick to avoid adding an additional pixel in some sizes */
+  transform: rotate(0.0001deg) translate(146%);
+}
+
+.loading-bar:nth-child(2) {
+  animation-delay: -1.1s;
+  transform: rotate(30deg) translate(146%);
+}
+
+.loading-bar:nth-child(3) {
+  animation-delay: -1s;
+  transform: rotate(60deg) translate(146%);
+}
+
+.loading-bar:nth-child(4) {
+  animation-delay: -0.9s;
+  transform: rotate(90deg) translate(146%);
+}
+
+.loading-bar:nth-child(5) {
+  animation-delay: -0.8s;
+  transform: rotate(120deg) translate(146%);
+}
+
+.loading-bar:nth-child(6) {
+  animation-delay: -0.7s;
+  transform: rotate(150deg) translate(146%);
+}
+
+.loading-bar:nth-child(7) {
+  animation-delay: -0.6s;
+  transform: rotate(180deg) translate(146%);
+}
+
+.loading-bar:nth-child(8) {
+  animation-delay: -0.5s;
+  transform: rotate(210deg) translate(146%);
+}
+
+.loading-bar:nth-child(9) {
+  animation-delay: -0.4s;
+  transform: rotate(240deg) translate(146%);
+}
+
+.loading-bar:nth-child(10) {
+  animation-delay: -0.3s;
+  transform: rotate(270deg) translate(146%);
+}
+
+.loading-bar:nth-child(11) {
+  animation-delay: -0.2s;
+  transform: rotate(300deg) translate(146%);
+}
+
+.loading-bar:nth-child(12) {
+  animation-delay: -0.1s;
+  transform: rotate(330deg) translate(146%);
+}
+
+@keyframes loading {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.loading-ellipsis:after {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+  -webkit-animation: ellipsis steps(4,end) 900ms infinite;      
+  animation: ellipsis steps(4,end) 900ms infinite;
+  content: "\2026"; /* ascii code for the ellipsis character */
+  width: 0px;
+}
+
+@keyframes ellipsis {
+  to {
+    width: 1.25em;    
+  }
+}
+
+@-webkit-keyframes ellipsis {
+  to {
+    width: 1.25em;    
+  }
+}
+
+/* Date picker */
+.rdp-tbody .rdp-button {
+  border-radius: 100%;
+}
+
+.aria-selected\:text-accent-foreground[aria-selected="true"] {
+  border-radius: 0px;
+}
+
+.rdp-tbody .rdp-button:not([aria-selected="true"]) {
+  background-color: transparent;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #7c4dff;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+html,
+body {
+  &::-webkit-scrollbar {
+    width: 0.5px;
+  }
+
+  &::-webkit-scrollbar:horizontal {
+    width: 0.5px;
+    height: 0px;
+  }
+
+  &::-webkit-scrollbar-thumb:vertical {
+    background: #7c4dff;
+    border-radius: 20px;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: 26px;
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+body::-webkit-scrollbar,
+.scrollbar::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+body::-webkit-scrollbar-track,
+.scrollbar::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+}
+
+body::-webkit-scrollbar-thumb,
+.scrollbar::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+}
+
+.code::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code::-webkit-scrollbar-thumb {
+  background: white;
+}
+
+.code::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+  border: 0 !important;
+}
+
+.code::-webkit-scrollbar-corner {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.command-scrollbar::-webkit-scrollbar {
+  width: 2px;
+  border-radius: 999px;
+  border-start-start-radius: 999px;
+  border-start-end-radius: 999px;
+  border-end-start-radius: 999px; 
+  border-end-end-radius: 999px;
+}
+
+.command-scrollbar::-webkit-scrollbar-track {
+  background: var(--sb-thumb-color);
+}
+
+.command-scrollbar::-webkit-scrollbar-thumb {
+  background: #000;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body,
+  .scrollbar {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+
+  .command-scrollbar {
+    scrollbar-color: var(--main) transparent;
+  }
+}
+
+.scrollbar {
+  --sb-track-color: var(--bg);
+  --sb-thumb-color: var(--main);
+  --sb-size: 4px;
+}
+
+html.dark body,
+html.dark .scrollbar {
+  --sb-track-color: var(--dark-bg);
+  --sb-thumb-color: var(--main);
+}
+
+.bank-card_content {
+  @apply relative z-10 flex size-full max-w-[228px] flex-col justify-between rounded-l-[20px] bg-gray-700  px-5 pb-4 pt-5;
+}
+
+.bank-card_icon {
+  @apply flex size-full flex-1 flex-col items-end justify-between rounded-r-[20px] bg-cover bg-center bg-no-repeat py-5 pr-5;
+}
+
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.text-clip {
+  background-image: linear-gradient(to right, rgb(165, 180, 252), rgb(192, 132, 252), rgb(103, 232, 249));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes rainbow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}

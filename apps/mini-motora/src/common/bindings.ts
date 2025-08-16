@@ -1,0 +1,25 @@
+import type {
+  KVNamespace,
+  R2Bucket,
+  Fetcher,
+  Ai,
+} from "@cloudflare/workers-types";
+
+export type Bindings = {
+  KV: KVNamespace;
+  ENRICH_KV: KVNamespace;
+  STORAGE: R2Bucket;
+  TELLER_CERT: Fetcher;
+  AI: Ai;
+  API_SECRET_KEY: string;
+  PLUGGY_CLIENT_ID: string;
+  PLUGGY_SECRET: string;
+  TYPESENSE_API_KEY: string;
+  TYPESENSE_ENDPOINT_AU: string;
+  TYPESENSE_ENDPOINT_EU: string;
+  TYPESENSE_ENDPOINT_US: string;
+  TYPESENSE_ENDPOINT: string;
+  UPSTASH_REDIS_REST_TOKEN: string;
+  UPSTASH_REDIS_REST_URL: string;
+  BACKEND_URL: string;
+};
